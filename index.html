@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ayomide Olaniyan — Real Estate Connector · PeakProCAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#09090b;--bg2:#0f0f12;--surface:#141418;--border:#1f1f26;--border2:#2a2a34;--text:#e6e1d6;--muted:#62605a;--muted2:#3a3835;--gold:#c9a84c;--gold-hi:#e0c070;--gold-lo:rgba(201,168,76,.09);--serif:'DM Serif Display',Georgia,serif;--sans:'Syne',sans-serif;--mono:'DM Mono',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+.shell{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{border-right:1px solid var(--border);padding:2.2rem 1.8rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2rem;overflow-y:auto;background:var(--bg2)}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.brand-av{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),#8a6010);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.05rem;color:var(--bg);font-style:italic}
+.brand-name{font-family:var(--serif);font-size:.95rem;color:var(--text);line-height:1.2}
+.brand-sub{font-family:var(--mono);font-size:.56rem;color:var(--muted);letter-spacing:.06em;margin-top:.1rem}
+.nav{display:flex;flex-direction:column;gap:1.8rem;flex:1}
+.nav-group{display:flex;flex-direction:column;gap:.28rem}
+.nav-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:.3rem}
+.nav-link{color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:400;padding:.2rem 0;transition:color .2s;display:flex;align-items:center;gap:.5rem}
+.nav-link:hover{color:var(--text)}.nav-link.active{color:var(--gold)}
+.dot{width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0;opacity:.4}
+.sidebar-bottom{border-top:1px solid var(--border);padding-top:1.3rem;display:flex;flex-direction:column;gap:.4rem}
+.soc{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:.7rem;display:flex;align-items:center;gap:.5rem;transition:color .2s;padding:.15rem 0}
+.soc:hover{color:var(--gold)}
+.theme-btn{font-family:var(--mono);font-size:.62rem;color:var(--muted);background:none;border:none;cursor:pointer;text-align:left;padding:0;margin-top:.3rem;transition:color .2s}
+.theme-btn:hover{color:var(--text)}
+
+/* MAIN */
+main{display:flex;flex-direction:column}
+
+/* HERO */
+.hero{padding:4.5rem 4rem 3.8rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,.05) 0%,transparent 68%);pointer-events:none}
+.hero-eyebrow{font-family:var(--mono);font-size:.65rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.1rem;display:flex;align-items:center;gap:.8rem}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+.hero-name{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,4.8rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:.7rem}
+.hero-name em{font-style:italic;color:var(--gold)}
+.hero-tagline{font-size:.95rem;color:var(--muted);max-width:540px;line-height:1.78;margin-bottom:2rem;letter-spacing:.01em}
+.hero-stats{display:flex;gap:3rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.stat{display:flex;flex-direction:column;gap:.2rem;animation:fadeUp .7s ease forwards;opacity:0}
+.stat:nth-child(1){animation-delay:.06s}.stat:nth-child(2){animation-delay:.14s}.stat:nth-child(3){animation-delay:.22s}.stat:nth-child(4){animation-delay:.3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.stat-val{font-family:var(--serif);font-size:1.7rem;line-height:1;color:var(--text)}
+.stat-label{font-family:var(--mono);font-size:.6rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-gold{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--bg);padding:.85rem 1.9rem;text-decoration:none;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:.45rem}
+.btn-gold:hover{background:var(--gold-hi);transform:translateY(-1px)}
+.btn-outline{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border2);color:var(--muted);padding:.85rem 1.9rem;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.45rem}
+.btn-outline:hover{border-color:var(--muted);color:var(--text)}
+
+/* CONTENT */
+.content{padding:2.8rem 4rem;flex:1}
+.sec{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem}
+.sec-title{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* PHILOSOPHY */
+.phil{display:flex;border:1px solid var(--border);margin-bottom:2.5rem;overflow:hidden}
+.phil-item{flex:1;padding:1.25rem 1.6rem;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:.32rem;transition:background .2s}
+.phil-item:last-child{border-right:none}
+.phil-item:hover{background:var(--surface)}
+.phil-n{font-family:var(--mono);font-size:.58rem;color:var(--muted)}
+.phil-txt{font-family:var(--serif);font-size:.98rem;font-style:italic;color:var(--text);line-height:1.42}
+
+/* FEATURED */
+.featured{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);padding:2.2rem 2.5rem;margin-bottom:2.5rem;position:relative;overflow:hidden;transition:border-color .2s}
+.featured:hover{border-color:var(--gold)}
+.featured::after{content:'→';position:absolute;right:2.2rem;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--border2);transition:color .2s,right .2s}
+.featured:hover::after{color:var(--gold);right:1.8rem}
+.feat-badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;display:block}
+.feat-title{font-family:var(--serif);font-size:clamp(1.25rem,2.5vw,1.9rem);line-height:1.22;margin-bottom:.65rem}
+.feat-excerpt{font-size:.8rem;color:var(--muted);max-width:540px;line-height:1.74}
+
+/* POST GRID */
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2.5rem}
+.post{background:var(--bg2);padding:1.7rem;text-decoration:none;display:flex;flex-direction:column;gap:.55rem;position:relative;overflow:hidden;transition:background .2s}
+.post::before{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .25s ease}
+.post:hover{background:var(--surface)}
+.post:hover::before{transform:scaleY(1)}
+.post-date{font-family:var(--mono);font-size:.62rem;color:var(--muted)}
+.post-title{font-family:var(--serif);font-size:1.1rem;color:var(--text);line-height:1.3}
+.post-excerpt{font-size:.77rem;color:var(--muted);line-height:1.65}
+.post-tag{align-self:flex-start;font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.16rem .52rem;border:1px solid var(--border2);color:var(--muted);margin-top:auto}
+
+/* PROCESS */
+.process{border:1px solid var(--border);background:var(--surface);margin-bottom:2.5rem;overflow:hidden}
+.process-head{padding:1.4rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.process-head-title{font-family:var(--serif);font-size:1.1rem;font-weight:400}
+.process-head-sub{font-family:var(--mono);font-size:.6rem;color:var(--muted);letter-spacing:.08em}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr)}
+.ps{padding:1.6rem 1.4rem;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:.6rem;transition:background .2s}
+.ps:last-child{border-right:none}
+.ps:hover{background:var(--bg2)}
+.ps-num{font-family:var(--serif);font-size:1.8rem;font-style:italic;color:var(--muted2);line-height:1}
+.ps-title{font-family:var(--mono);font-size:.65rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
+.ps-body{font-size:.76rem;color:var(--muted);line-height:1.68}
+
+/* WHO */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2.5rem}
+.who-side{background:var(--bg2);padding:2rem;display:flex;flex-direction:column;gap:1rem;transition:background .2s}
+.who-side:hover{background:var(--surface)}
+.who-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.5rem}
+.who-label::before{content:'';width:14px;height:1px;background:var(--gold)}
+.who-title{font-family:var(--serif);font-size:1.15rem;line-height:1.3}
+.who-list{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.who-list li{font-size:.78rem;color:var(--muted);line-height:1.6;display:flex;align-items:flex-start;gap:.7rem;padding-bottom:.55rem;border-bottom:1px solid var(--border)}
+.who-list li:last-child{border-bottom:none;padding-bottom:0}
+.who-list li::before{content:'→';color:var(--gold);font-size:.65rem;flex-shrink:0;margin-top:.12rem}
+
+/* CTA */
+.cta{background:var(--surface);border:1px solid var(--border);padding:2.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.cta-label{font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.cta-headline{font-family:var(--serif);font-size:1.35rem;line-height:1.28;max-width:440px}
+.cta-actions{display:flex;gap:.8rem;flex-wrap:wrap;flex-shrink:0}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer-copy{font-family:var(--mono);font-size:.62rem;color:var(--muted)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-link{font-family:var(--mono);font-size:.62rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-link:hover{color:var(--text)}
+
+/* LIGHT */
+body.light{--bg:#f9f7f2;--bg2:#f2efe8;--surface:#eae7de;--border:#dddad0;--border2:#c8c5ba;--text:#1a1814;--muted:#7a7568;--muted2:#c8c5b8;--gold:#8a6000;--gold-hi:#a07010;--gold-lo:rgba(138,96,0,.07)}
+
+/* RESPONSIVE */
+@media(max-width:820px){
+  .shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);flex-direction:row;flex-wrap:wrap;padding:1.4rem;gap:1.2rem}.nav{flex-direction:row;flex-wrap:wrap;gap:1rem}.nav-group{min-width:130px}
+  .hero{padding:2.5rem 1.5rem 2rem}.content{padding:2rem 1.5rem}
+  .phil{flex-direction:column}.phil-item{border-right:none;border-bottom:1px solid var(--border)}.phil-item:last-child{border-bottom:none}
+  .post-grid{grid-template-columns:1fr}.process-steps{grid-template-columns:1fr 1fr}.ps{border-bottom:1px solid var(--border)}
+  .who{grid-template-columns:1fr}.cta{flex-direction:column;align-items:flex-start}.featured::after{display:none}.footer{padding:1.4rem 1.5rem}
+}
+@media(max-width:480px){.process-steps{grid-template-columns:1fr}.hero-actions{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <div class="brand-av">A</div>
+    <div><div class="brand-name">Ayomide Olaniyan</div><div class="brand-sub">Founder · PeakProCAI</div></div>
+  </a>
+  <nav class="nav">
+    <div class="nav-group">
+      <div class="nav-label">The Firm</div>
+      <a href="#process" class="nav-link"><span class="dot"></span>How It Works</a>
+      <a href="#who"     class="nav-link"><span class="dot"></span>Who I Work With</a>
+      <a href="#apply"   class="nav-link"><span class="dot"></span>Work With Me</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Market Thinking</div>
+      <a href="why-re-connectors-win.html"    class="nav-link"><span class="dot"></span>Why RE Connectors Win</a>
+      <a href="signal-over-cold-outreach.html" class="nav-link"><span class="dot"></span>Signal Over Cold Outreach</a>
+      <a href="capital-stack-thesis.html"      class="nav-link"><span class="dot"></span>The Capital Stack Thesis</a>
+      <a href="owning-the-middle.html"         class="nav-link"><span class="dot"></span>Owning the Middle in RE</a>
+      <a href="timing-is-the-edge.html"        class="nav-link"><span class="dot"></span>Timing Is the Real Edge</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Deal Thinking</div>
+      <a href="how-i-read-investor-signal.html"  class="nav-link"><span class="dot"></span>How I Read Investor Signal</a>
+      <a href="what-makes-a-deal-fundable.html"  class="nav-link"><span class="dot"></span>What Makes a Deal Fundable</a>
+      <a href="double-optin-system.html"          class="nav-link"><span class="dot"></span>The Double Opt-In System</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Work With Me</div>
+      <a href="https://cal.com/peakprocai/intro-30-min-with-ayox-from-peakproc" target="_blank" class="nav-link active"><span class="dot"></span>Book a 30-Min Call</a>
+      <a href="#apply" class="nav-link"><span class="dot"></span>Apply to the Network</a>
+    </div>
+  </nav>
+  <div class="sidebar-bottom">
+    <a href="https://www.linkedin.com/in/ayomide-olaniyan-3b2439313" target="_blank" class="soc">↗ LinkedIn</a>
+    <a href="https://cal.com/peakprocai/intro-30-min-with-ayox-from-peakproc" target="_blank" class="soc">↗ Book a Call · cal.com</a>
+    <button class="theme-btn" onclick="document.body.classList.toggle('light')">Toggle light / dark</button>
+  </div>
+</aside>
+
+<main>
+  <section class="hero">
+    <div class="hero-eyebrow">Real Estate Connector · PeakProCAI · Global Market</div>
+    <h1 class="hero-name">Ayomide <em>Olaniyan</em></h1>
+    <p class="hero-tagline">I connect real estate developers raising capital with investors actively deploying into deals — through signal-based matching and warm double opt-in introductions. No cold pitches. No ads. No brokers. Just the right people meeting at the right time. I write about how real estate capital actually moves and what most operators miss.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-val">$0</span><span class="stat-label">Paid to Acquire</span></div>
+      <div class="stat"><span class="stat-val">Signal</span><span class="stat-label">Based Matching</span></div>
+      <div class="stat"><span class="stat-val">Both Sides</span><span class="stat-label">Vetted Before Intro</span></div>
+      <div class="stat"><span class="stat-val">Global</span><span class="stat-label">Real Estate Focus</span></div>
+    </div>
+    <div class="hero-actions">
+      <a href="https://cal.com/peakprocai/intro-30-min-with-ayox-from-peakproc" target="_blank" class="btn-gold">Book a 30-Min Call →</a>
+      <a href="#apply" class="btn-outline">Apply to the Network</a>
+    </div>
+  </section>
+
+  <div class="content">
+
+    <div class="sec"><span class="sec-title">How I Think</span><div class="sec-line"></div></div>
+    <div class="phil">
+      <div class="phil-item"><span class="phil-n">01</span><span class="phil-txt">Capital needs deals. Deals need capital. The connector in the middle controls both sides of the market.</span></div>
+      <div class="phil-item"><span class="phil-n">02</span><span class="phil-txt">Signal beats scripts. Timing is the real edge — not a cold email sequence or a follow-up cadence.</span></div>
+      <div class="phil-item"><span class="phil-n">03</span><span class="phil-txt">One precise warm intro at the right moment moves more capital than a hundred cold outreaches sent blind.</span></div>
+    </div>
+
+    <div class="sec"><span class="sec-title">Start Here</span><div class="sec-line"></div></div>
+    <a class="featured" href="why-re-connectors-win.html">
+      <span class="feat-badge">Must Read · The Thesis</span>
+      <h2 class="feat-title">Why Real Estate Connectors Win — And Why Most Operators Miss It</h2>
+      <p class="feat-excerpt">Everyone in real estate is chasing deals. Almost nobody is building the position that controls deal flow. The connector who sits between investors and developers doesn't need to sell — both sides come to them because they genuinely need each other. This is the entire thesis behind PeakProCAI.</p>
+    </a>
+
+    <div class="sec"><span class="sec-title">Market Thinking</span><div class="sec-line"></div></div>
+    <div class="post-grid">
+      <a class="post" href="signal-over-cold-outreach.html">
+        <span class="post-date">Apr 2026</span>
+        <h3 class="post-title">Signal Over Cold Outreach</h3>
+        <p class="post-excerpt">Why I never send a cold pitch — and the exact signals I look for before reaching out to any investor or developer in real estate.</p>
+        <span class="post-tag">Philosophy</span>
+      </a>
+      <a class="post" href="capital-stack-thesis.html">
+        <span class="post-date">Apr 2026</span>
+        <h3 class="post-title">The Capital Stack Thesis</h3>
+        <p class="post-excerpt">Every real estate deal has a capital stack. The connector who understands equity, mezzanine, and debt gets paid at every layer of it.</p>
+        <span class="post-tag">Framework</span>
+      </a>
+      <a class="post" href="timing-is-the-edge.html">
+        <span class="post-date">Apr 2026</span>
+        <h3 class="post-title">Timing Is the Real Edge</h3>
+        <p class="post-excerpt">The right introduction at the wrong time fails. Here's how I use signal to reach out when capital is ready to move — not before, not after.</p>
+        <span class="post-tag">Strategy</span>
+      </a>
+      <a class="post" href="owning-the-middle.html">
+        <span class="post-date">Apr 2026</span>
+        <h3 class="post-title">Owning the Middle in Real Estate</h3>
+        <p class="post-excerpt">Agents close deals one at a time. Connectors build a position that both sides come to. Here's why that changes your income ceiling permanently.</p>
+        <span class="post-tag">Strategy</span>
+      </a>
+    </div>
+
+    <div class="sec"><span class="sec-title">Deal Thinking</span><div class="sec-line"></div></div>
+    <div class="post-grid">
+      <a class="post" href="how-i-read-investor-signal.html">
+        <span class="post-date">Apr 2026</span>
+        <h3 class="post-title">How I Read Investor Signal on LinkedIn</h3>
+        <p class="post-excerpt">The exact posts, activity patterns, and language I look for to identify investors actively deploying capital — before I ever send a message.</p>
+        <span class="post-tag">Systems</span>
+      </a>
+      <a class="post" href="what-makes-a-deal-fundable.html">
+        <span class="post-date">Apr 2026</span>
+        <h3 class="post-title">What Makes a Deal Fundable</h3>
+        <p class="post-excerpt">From a connector's lens: the deal criteria, track record signals, and raise structure that make a developer worth introducing to serious capital.</p>
+        <span class="post-tag">Systems</span>
+      </a>
+      <a class="post" href="double-optin-system.html">
+        <span class="post-date">Apr 2026</span>
+        <h3 class="post-title">The Double Opt-In System</h3>
+        <p class="post-excerpt">Why I get both sides to confirm interest before connecting anyone — and the exact process I use to deliver introductions that actually move capital.</p>
+        <span class="post-tag">Operations</span>
+      </a>
+    </div>
+
+    <div class="sec" id="process"><span class="sec-title">How It Works</span><div class="sec-line"></div></div>
+    <div class="process">
+      <div class="process-head">
+        <span class="process-head-title">The PeakProCAI Introduction System</span>
+        <span class="process-head-sub">Signal → Qualify → Match → Introduce</span>
+      </div>
+      <div class="process-steps">
+        <div class="ps"><span class="ps-num">01</span><span class="ps-title">Read the Signal</span><p class="ps-body">I identify investors and developers signalling readiness through LinkedIn activity, deal announcements, and raise timelines. I reach out when timing is right, not on a schedule.</p></div>
+        <div class="ps"><span class="ps-num">02</span><span class="ps-title">Qualify Both Sides</span><p class="ps-body">Before any intro, I qualify investors on check size, asset class, and deployment timeline — and developers on deal stage, raise amount, and track record. No mismatched intros.</p></div>
+        <div class="ps"><span class="ps-num">03</span><span class="ps-title">Confirm the Match</span><p class="ps-body">I approach the supply side first, confirm genuine interest privately, then preview the match to the demand side. Both parties opt in before anyone is connected.</p></div>
+        <div class="ps"><span class="ps-num">04</span><span class="ps-title">Deliver the Intro</span><p class="ps-body">A warm, double opt-in introduction via email with full context on both parties. I step back immediately. The deal and the relationship are entirely theirs to close.</p></div>
+      </div>
+    </div>
+
+    <div class="sec" id="who"><span class="sec-title">Who I Work With</span><div class="sec-line"></div></div>
+    <div class="who">
+      <div class="who-side">
+        <div class="who-label">Investors</div>
+        <h3 class="who-title">Investors who are actively deploying — not exploring.</h3>
+        <ul class="who-list">
+          <li>Family offices with $500K+ per deal capacity</li>
+          <li>Private equity firms and syndicates active in real estate</li>
+          <li>High-net-worth individuals seeking passive real estate income</li>
+          <li>Self-directed IRA and 1031 exchange capital ready to deploy</li>
+          <li>RIAs placing client capital into real estate alternatives</li>
+        </ul>
+      </div>
+      <div class="who-side">
+        <div class="who-label">Developers</div>
+        <h3 class="who-title">Operators with a clear raise, a real deal, and a track record.</h3>
+        <ul class="who-list">
+          <li>Ground-up developers raising $500K–$15M in equity</li>
+          <li>Value-add operators seeking equity partners or LPs</li>
+          <li>Syndicators building out their investor network</li>
+          <li>Commercial developers needing equity or bridge capital</li>
+          <li>Fund managers raising for a diversified real estate vehicle</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta" id="apply">
+      <div>
+        <div class="cta-label">Work With Me</div>
+        <h3 class="cta-headline">Developer raising capital or investor looking for the right deal? Let's talk.</h3>
+      </div>
+      <div class="cta-actions">
+        <a href="https://cal.com/peakprocai/intro-30-min-with-ayox-from-peakproc" target="_blank" class="btn-gold">Book a 30-Min Call →</a>
+        <a href="https://www.linkedin.com/in/ayomide-olaniyan-3b2439313" target="_blank" class="btn-outline">Connect on LinkedIn</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <span class="footer-copy">© 2026 Ayomide Olaniyan · PeakProCAI · Real Estate Connector · Built with introductions, not ads.</span>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/ayomide-olaniyan-3b2439313" target="_blank" class="footer-link">LinkedIn</a>
+      <a href="https://cal.com/peakprocai/intro-30-min-with-ayox-from-peakproc" target="_blank" class="footer-link">Book a Call</a>
+    </div>
+  </footer>
+</main>
+</div>
+</body>
+</html>

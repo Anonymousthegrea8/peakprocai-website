@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>The Capital Stack Thesis — Ayomide Olaniyan · PeakProCAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#09090b;--bg2:#0f0f12;--surface:#141418;--border:#1f1f26;--border2:#2a2a34;--text:#e6e1d6;--muted:#62605a;--muted2:#3a3835;--gold:#c9a84c;--gold-hi:#e0c070;--gold-lo:rgba(201,168,76,.09);--serif:'DM Serif Display',Georgia,serif;--sans:'Syne',sans-serif;--mono:'DM Mono',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+.shell{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+.sidebar{border-right:1px solid var(--border);padding:2.2rem 1.8rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2rem;overflow-y:auto;background:var(--bg2)}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.brand-av{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),#8a6010);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.05rem;color:var(--bg);font-style:italic}
+.brand-name{font-family:var(--serif);font-size:.95rem;color:var(--text);line-height:1.2}
+.brand-sub{font-family:var(--mono);font-size:.56rem;color:var(--muted);letter-spacing:.06em;margin-top:.1rem}
+.nav{display:flex;flex-direction:column;gap:1.8rem;flex:1}
+.nav-group{display:flex;flex-direction:column;gap:.28rem}
+.nav-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:.3rem}
+.nav-link{color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:400;padding:.2rem 0;transition:color .2s;display:flex;align-items:center;gap:.5rem}
+.nav-link:hover{color:var(--text)}.nav-link.active{color:var(--gold)}
+.dot{width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0;opacity:.4}
+.sidebar-bottom{border-top:1px solid var(--border);padding-top:1.3rem;display:flex;flex-direction:column;gap:.4rem}
+.soc{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:.7rem;display:flex;align-items:center;gap:.5rem;transition:color .2s;padding:.15rem 0}
+.soc:hover{color:var(--gold)}
+.theme-btn{font-family:var(--mono);font-size:.62rem;color:var(--muted);background:none;border:none;cursor:pointer;text-align:left;padding:0;margin-top:.3rem;transition:color .2s}
+.theme-btn:hover{color:var(--text)}
+body.light{--bg:#f9f7f2;--bg2:#f2efe8;--surface:#eae7de;--border:#dddad0;--border2:#c8c5ba;--text:#1a1814;--muted:#7a7568;--muted2:#c8c5b8;--gold:#8a6000;--gold-hi:#a07010}
+
+main{display:flex;flex-direction:column}
+.article-hero{padding:4.5rem 4rem 3rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.article-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.05) 0%,transparent 68%);pointer-events:none}
+.back-link{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:2rem;transition:color .2s}
+.back-link:hover{color:var(--gold)}
+.article-meta{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.4rem;flex-wrap:wrap}
+.meta-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .65rem;border:1px solid var(--border2);color:var(--gold)}
+.meta-date,.meta-read{font-family:var(--mono);font-size:.62rem;color:var(--muted)}
+.article-title{font-family:var(--serif);font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.02em;margin-bottom:1.2rem;max-width:720px}
+.article-title em{font-style:italic;color:var(--gold)}
+.article-deck{font-size:1.05rem;color:var(--muted);max-width:580px;line-height:1.78;letter-spacing:.01em}
+.article-body{max-width:700px;padding:3.5rem 4rem 5rem;display:flex;flex-direction:column;gap:0}
+.article-body p{font-size:.96rem;line-height:1.88;color:var(--text);margin-bottom:1.7rem;letter-spacing:.01em}
+.article-body h2{font-family:var(--serif);font-size:1.75rem;font-weight:400;line-height:1.2;margin-top:2.8rem;margin-bottom:1.1rem;letter-spacing:-.01em}
+.article-body h2 em{font-style:italic;color:var(--gold)}
+.article-body h3{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:2.2rem;margin-bottom:.8rem}
+.pull-quote{border-left:3px solid var(--gold);padding:1.2rem 1.8rem;margin:2rem 0;background:var(--surface)}
+.pull-quote p{font-family:var(--serif);font-size:1.25rem;font-style:italic;color:var(--text);line-height:1.5;margin-bottom:0}
+.signal-box{background:var(--surface);border:1px solid var(--border);padding:1.8rem 2rem;margin:2rem 0;display:flex;flex-direction:column;gap:1rem}
+.signal-box-title{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.5rem}
+.signal-box-title::before{content:'';width:14px;height:1px;background:var(--gold)}
+.signal-list{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.signal-list li{font-size:.85rem;color:var(--muted);line-height:1.65;display:flex;align-items:flex-start;gap:.8rem}
+.signal-list li::before{content:'→';color:var(--gold);flex-shrink:0;margin-top:.12rem;font-size:.75rem}
+.divider{width:40px;height:1px;background:var(--gold);margin:2.5rem 0;opacity:.4}
+.author-bio{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);display:flex;gap:1.2rem;align-items:flex-start}
+.author-av{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),#8a6010);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.95rem;color:var(--bg);font-style:italic}
+.author-name{font-family:var(--serif);font-size:.95rem;margin-bottom:.25rem}
+.author-title{font-family:var(--mono);font-size:.58rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.author-text{font-size:.78rem;color:var(--muted);line-height:1.7}
+.author-links{display:flex;gap:1rem;margin-top:.7rem}
+.author-link{font-family:var(--mono);font-size:.6rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.author-link:hover{color:var(--gold)}
+.next-article{border-top:1px solid var(--border);padding:2.5rem 4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;text-decoration:none;transition:background .2s}
+.next-article:hover{background:var(--surface)}
+.next-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.next-title{font-family:var(--serif);font-size:1.2rem;color:var(--text);line-height:1.3}
+.next-arrow{font-size:1.5rem;color:var(--muted2);transition:color .2s,transform .2s;flex-shrink:0}
+.next-article:hover .next-arrow{color:var(--gold);transform:translateX(4px)}
+.footer{border-top:1px solid var(--border);padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer-copy{font-family:var(--mono);font-size:.62rem;color:var(--muted)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-link{font-family:var(--mono);font-size:.62rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-link:hover{color:var(--text)}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);flex-direction:row;flex-wrap:wrap;padding:1.4rem;gap:1.2rem}.nav{flex-direction:row;flex-wrap:wrap;gap:1rem}.nav-group{min-width:130px}.article-hero{padding:2.5rem 1.5rem 2rem}.article-body{padding:2.5rem 1.5rem 3rem}.next-article,.footer{padding:2rem 1.5rem}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <div class="brand-av">A</div>
+    <div><div class="brand-name">Ayomide Olaniyan</div><div class="brand-sub">Founder · PeakProCAI</div></div>
+  </a>
+  <nav class="nav">
+    <div class="nav-group">
+      <div class="nav-label">The Firm</div>
+      <a href="index.html#process" class="nav-link "><span class="dot"></span>How It Works</a>
+      <a href="index.html#who" class="nav-link "><span class="dot"></span>Who I Work With</a>
+      <a href="index.html#apply" class="nav-link "><span class="dot"></span>Work With Me</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Market Thinking</div>
+      <a href="why-re-connectors-win.html" class="nav-link "><span class="dot"></span>Why RE Connectors Win</a>
+<a href="signal-over-cold-outreach.html" class="nav-link "><span class="dot"></span>Signal Over Cold Outreach</a>
+<a href="capital-stack-thesis.html" class="nav-link active"><span class="dot"></span>The Capital Stack Thesis</a>
+<a href="owning-the-middle.html" class="nav-link "><span class="dot"></span>Owning the Middle in RE</a>
+<a href="timing-is-the-edge.html" class="nav-link "><span class="dot"></span>Timing Is the Real Edge</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Deal Thinking</div>
+      <a href="how-i-read-investor-signal.html" class="nav-link "><span class="dot"></span>How I Read Investor Signal</a>
+<a href="what-makes-a-deal-fundable.html" class="nav-link "><span class="dot"></span>What Makes a Deal Fundable</a>
+<a href="double-optin-system.html" class="nav-link "><span class="dot"></span>The Double Opt-In System</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Work With Me</div>
+      <a href="https://cal.com/peakprocai/intro-30-min-with-ayox-from-peakproc" target="_blank" class="nav-link active"><span class="dot"></span>Book a 30-Min Call</a>
+      <a href="index.html#apply" class="nav-link"><span class="dot"></span>Apply to the Network</a>
+    </div>
+  </nav>
+  <div class="sidebar-bottom">
+    <a href="https://www.linkedin.com/in/ayomide-olaniyan-3b2439313" target="_blank" class="soc">↗ LinkedIn</a>
+    <a href="https://cal.com/peakprocai/intro-30-min-with-ayox-from-peakproc" target="_blank" class="soc">↗ Book a Call · cal.com</a>
+    <button class="theme-btn" onclick="document.body.classList.toggle('light')">Toggle light / dark</button>
+  </div>
+</aside>
+<main>
+  <div class="article-hero">
+    <a href="index.html" class="back-link">← Back to Home</a>
+    <div class="article-meta">
+      <span class="meta-tag">Framework</span>
+      <span class="meta-date">April 2026</span>
+      <span class="meta-read">5 min read</span>
+    </div>
+    <h1 class="article-title">The Capital Stack <em>Thesis</em></h1>
+    <p class="article-deck">Every real estate deal has a capital stack. The connector who understands equity, mezzanine, and debt gets paid at every layer of it.</p>
+  </div>
+  <article class="article-body">
+
+<p>Most people think of real estate capital as a single thing. A developer needs money. An investor provides money. The deal happens. Simple.</p>
+
+<p>But that is not how real estate capital actually works. Every deal — from a $500K value-add multifamily to a $50M ground-up commercial project — has a capital stack. Multiple layers of capital, each with different risk profiles, different return expectations, and different types of investors. Understanding this stack is what separates a connector who makes occasional introductions from one who builds a genuinely valuable position in the market.</p>
+
+<h2>The Three Layers of the Stack</h2>
+
+<p>At the bottom of every real estate capital stack is senior debt. This is the loan — usually from a bank, a private lender, or a debt fund. It is the largest piece of capital, it has the lowest return, and it has the highest priority in a liquidation. Senior debt investors are not equity players. They want a fixed return and security. They are conservative by design.</p>
+
+<p>In the middle is mezzanine capital. This is subordinate debt or preferred equity — capital that sits between the senior loan and the common equity. Mezzanine investors take on more risk than senior lenders but less than equity investors. They typically want returns in the 10–15% range and will accept a second lien position or preferred equity structure. This layer is often the hardest to fill and the most lucrative for connectors.</p>
+
+<p>At the top is common equity — the developer's own capital plus LP equity from outside investors. This is the highest risk, highest return layer. Equity investors in a real estate deal can make 15–25%+ IRR on a successful project, but they are last in line if things go wrong. This is where most real estate investor networks focus their attention.</p>
+
+<div class="pull-quote"><p>"A connector who only works the equity layer is leaving two thirds of the capital stack — and two thirds of the opportunity — on the table."</p></div>
+
+<h2>Why This Matters for a Connector</h2>
+
+<p>Most real estate connectors focus exclusively on equity introductions. Developer needs equity, investor provides equity, connector gets paid. That model works. But it limits you to one layer of one type of deal.</p>
+
+<p>When you understand the full stack, you see a different picture. A developer raising for a ground-up project might need a construction loan from a private lender, mezzanine capital from a credit fund, and equity from LP investors. That is potentially three separate introductions from one deal. Three separate fees. Three separate relationships being built.</p>
+
+<p>You do not need to be an expert in debt structures to benefit from this. You just need to understand what each layer looks like, who provides it, and how to have the initial conversation. The specialists — the lenders, the mezz funds, the equity investors — will do the rest once you make the introduction.</p>
+
+<h2>Building a Network That Covers the Stack</h2>
+
+<p>The practical implication is that you want your investor network to include more than just equity players. You want private lenders who do bridge loans and construction financing. You want family offices and credit funds comfortable with mezzanine positions. You want LP investors looking for passive equity returns.</p>
+
+<p>When a developer comes to you describing their capital needs, you want to be able to see which layers are filled and which are not — and have contacts for each. That positioning makes you dramatically more valuable than a connector who can only help with one piece of the puzzle.</p>
+
+<p>At PeakProCAI, this is how I think about building the network. Not just equity investors, but capital across the stack — because the deals are more complex than most connectors acknowledge, and the opportunity is bigger than most connectors capture.</p>
+
+<div class="divider"></div>
+
+<p>If you are an investor active at any layer of the real estate capital stack — debt, mezzanine, or equity — or a developer who needs more than one type of capital for your next project, let us talk. Book a 30-minute call and we will figure out where the match is.</p>
+
+
+<div class="author-bio">
+  <div class="author-av">A</div>
+  <div>
+    <div class="author-name">Ayomide Olaniyan</div>
+    <div class="author-title">Founder · PeakProCAI</div>
+    <div class="author-text">Real estate connector. I sit between developers raising capital and investors actively deploying into deals — and I write about how the market actually moves.</div>
+    <div class="author-links">
+      <a href="https://www.linkedin.com/in/ayomide-olaniyan-3b2439313" target="_blank" class="author-link">↗ LinkedIn</a>
+      <a href="https://cal.com/peakprocai/intro-30-min-with-ayox-from-peakproc" target="_blank" class="author-link">↗ Book a Call</a>
+    </div>
+  </div>
+</div>
+  </article>
+
+<a class="next-article" href="owning-the-middle.html">
+  <div>
+    <div class="next-label">Next Essay</div>
+    <div class="next-title">Owning the Middle in Real Estate — Why This Changes Your Income Ceiling</div>
+  </div>
+  <span class="next-arrow">→</span>
+</a>
+
+<footer class="footer">
+  <span class="footer-copy">© 2026 Ayomide Olaniyan · PeakProCAI · Real Estate Connector · Built with introductions, not ads.</span>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/ayomide-olaniyan-3b2439313" target="_blank" class="footer-link">LinkedIn</a>
+    <a href="https://cal.com/peakprocai/intro-30-min-with-ayox-from-peakproc" target="_blank" class="footer-link">Book a Call</a>
+  </div>
+</footer>
+</main>
+</div>
+</body>
+</html>
